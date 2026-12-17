@@ -17,6 +17,7 @@ package and how to save your smoothed spatial data using `sf`.
 `btb` is available on CRAN :
 
 ``` r
+
 install.packages("btb")
 ```
 
@@ -24,6 +25,7 @@ To get a bug fix or to use a feature from the development version, you
 can install the development version of from GitHub :
 
 ``` r
+
 install.packages("remotes")
 remotes::install_github("InseeFr/btb")
 ```
@@ -49,6 +51,7 @@ table gives :
 - annual mean price for unleaded gasoline in euros in 2016
 
 ``` r
+
 library(btb)
 #> Loading required package: dplyr
 #> 
@@ -59,7 +62,6 @@ library(btb)
 #> The following objects are masked from 'package:base':
 #> 
 #>     intersect, setdiff, setequal, union
-#> Loading required package: mapsf
 data(dfPrix_SP95_2016)
 head(dfPrix_SP95_2016)
 #>    SP95         x       y
@@ -78,8 +80,9 @@ Let’s visualize these stations :
 - Then, plot them
 
 ``` r
+
 library(sf)
-#> Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.4.0; sf_use_s2() is TRUE
+#> Linking to GEOS 3.14.1, GDAL 3.12.2, PROJ 9.7.1; sf_use_s2() is TRUE
 sfPrix_SP95_2016 <- st_as_sf(dfPrix_SP95_2016,coords = c("x","y"), crs=2154)
 plot(sfPrix_SP95_2016$geometry)
 ```
@@ -98,9 +101,10 @@ to make it easy :
 
 - First, associate each point with the centroid of its pixel
   (`btb_add_centroids`). `x_centro` and `y_centro` are created in the
-  table.[¹](#fn1)
+  table.[^1]
 
 ``` r
+
 dfPrix_SP95_2016 <- btb_add_centroids(dfPrix_SP95_2016, 
                                       iCellSize = 20000,
                                       names_coords = c("x","y"))
@@ -117,18 +121,24 @@ head(dfPrix_SP95_2016)
 - Second, aggregate your data by centroids
 
 ``` r
+
 library(dplyr)
 centro_values <- dfPrix_SP95_2016 %>%
   group_by(x_centro, y_centro) %>%
   summarise(pricemean=mean(SP95, rm.na = TRUE))
-#> `summarise()` has grouped output by 'x_centro'. You can override using the
-#> `.groups` argument.
+#> `summarise()` has regrouped the output.
+#> ℹ Summaries were computed grouped by x_centro and y_centro.
+#> ℹ Output is grouped by x_centro.
+#> ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+#> ℹ Use `summarise(.by = c(x_centro, y_centro))` for per-operation grouping
+#>   (`?dplyr::dplyr_by`) instead.
 ```
 
 - Finally, associate each centroid coordinates with its geometric
   polygon (`btb_ptsToGrid`)
 
 ``` r
+
 grid_values <- btb_ptsToGrid(centro_values, sEPSG = 2154,
                              iCellSize = 20000, 
                              names_centro = c("x_centro","y_centro"))
@@ -156,6 +166,7 @@ Once you have your polygons and your aggregated data, you can map it.
 Here, we use the `mapsf` package to do so.
 
 ``` r
+
 library(mapsf)
 
 mapsf::mf_map(x = grid_values,
@@ -182,6 +193,7 @@ km pixels and a 100 km bandwidth. Note that we need to create a new
 dummy variable (equals to 1 for every station) to count the stations.
 
 ``` r
+
 
 pts_density <- dfPrix_SP95_2016[,c("x","y")]
 # Create dummy
@@ -246,6 +258,7 @@ Note that the `btb_smooth` function smoothes by default all numeric
 variables in the input points table (parameter `pts`).
 
 ``` r
+
 # Prepare your data
 pts_meanprice <- dfPrix_SP95_2016[,c("x","y","SP95")]
 pts_meanprice$stations_density <- 1L
@@ -303,6 +316,7 @@ Its major benefits are :
 
 ``` r
 
+
 pts_quantiles <- dfPrix_SP95_2016[,c("x","y","SP95")]
 head(pts_quantiles)
 #>           x       y  SP95
@@ -344,6 +358,7 @@ mapsf::mf_map(x = smooth_quantiles,
 ![](btb_files/figure-html/quantile_smooth-1.png)
 
 ``` r
+
 # Smooth the 9th decile :
 mapsf::mf_map(x = smooth_quantiles,
        type = "choro",
@@ -373,6 +388,7 @@ points in input (also the case with `btb_ptsToGrid`).
 
 ``` r
 
+
 # Load data
 data("reunion")
 head(reunion)
@@ -392,6 +408,7 @@ plot(sfreunion$geometry)
 ![](btb_files/figure-html/ratesmooth-1.png)
 
 ``` r
+
 
 # btb_smooth with an automatic grid
 smooth_reunion <- btb_smooth(sfreunion,iCellSize = 500,iBandwidth = 5000)
@@ -417,6 +434,7 @@ the automatic grid only uses pixels that contain at least one data point
 (here, at least one household). The result is quite different.
 
 ``` r
+
 smooth_reunion <- btb_smooth(sfreunion,iCellSize = 500,iBandwidth = 5000, iNeighbor = 0)
 smooth_reunion <- smooth_reunion %>% mutate(prop_poors = 100 * phouhold / houhold)
 
@@ -442,6 +460,7 @@ operations, etc.
 You just need to use `inspire = TRUE` :
 
 ``` r
+
 smooth_reunion <- btb_smooth(sfreunion,iCellSize = 500,
                              iBandwidth = 2000, iNeighbor = 0, inspire = TRUE)
 smooth_reunion <- smooth_reunion %>% mutate(prop_poors = 100 * phouhold / houhold)
@@ -472,6 +491,7 @@ Then, to export your geometric data, you can use the
 function.
 
 ``` r
+
 sf::write_sf("MY/REPOSITORY/myfile.gpkg")
 ```
 
@@ -491,8 +511,6 @@ sf::write_sf("MY/REPOSITORY/myfile.gpkg")
 - <https://r.iresmi.net/posts/2019/kernel_spatial_smoothing_transforming_points_pattern_to_continuous_coverage/>
 - <https://semba-blog.netlify.app/06/30/2020/kernel-smoothin-of-spatial-data/>
 
-------------------------------------------------------------------------
-
-1.  By default, the grid is centered on the geographical referential
+[^1]: By default, the grid is centered on the geographical referential
     origin. If you want to shift this origin, use the `offset`
     parameter.

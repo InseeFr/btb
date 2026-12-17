@@ -2,6 +2,8 @@
 
 ## btb 0.2.2
 
+CRAN release: 2026-01-20
+
 - Minor change for logo (st_graticule issue)
 
 ## btb 0.2.1
