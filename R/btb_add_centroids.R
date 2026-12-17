@@ -3,18 +3,18 @@
 #' @description 
 #' 
 #' - Link some points to their centroids in a grid segmentation
-#' - Relie des points aux centroides des carreaux auxquels ces points appartiennent (dans un découpage de l'espace en grille carroyée)
+#' - (Relie des points aux centroides des carreaux auxquels ces points appartiennent, dans un découpage de l'espace en grille carroyée)
 #'
-#' @param pts : points (`df` of `sf` object)
-#' @param iCellSize : 
+#' @param pts (**`df` of `sf` object**) : points 
+#' @param iCellSize 
 #'   - Size of the square cells (**meters**)
 #'   - Taille des côtés des carreaux (**mètres**)
-#' @param names_coords :
-#' - Names of the latitude-longitude variables (**character vector**)
-#' - Noms des variables de latitude-longitude (**vecteur character**) 
+#' @param names_coords
+#' - (**character vector**) : Names of the latitude-longitude variables 
+#' - (**vecteur character**)  : Noms des variables de latitude-longitude 
 #' @param names_centro 
-#'   - Names of the latitude-longitude variables for added centroids  (**character vector**)
-#'   - Noms des variables de latitude-longitude pour les centroïdes ajoutés (**vecteur character**) 
+#'   - (**character vector**) : Names of the latitude-longitude variables for added centroids  
+#'   - (**vecteur character**) : Noms des variables de latitude-longitude pour les centroïdes ajoutés 
 #' @param add (**boolean**)
 #'   - If TRUE : returns pts + centroids coordinates
 #'   - Si TRUE : retourne pts + les coordonnées des centroïdes
@@ -23,7 +23,7 @@
 #'   - Décalage si utilisation d'une grille non centrée sur l'origine du référentiel géographique
 #' @return 
 #'   - `pts` table with additional centroids coordinates `x_centro` and `y_centro` (`df` of `sf` object)
-#'   - Table `pts` avec les coordonnées des centroïdes `x_centro` and `y_centro` (objet `df` of `sf` )
+#'   - (Table `pts` avec les coordonnées des centroïdes `x_centro` and `y_centro` (objet `df` of `sf`))
 #' @export
 #'
 #' @details 
@@ -37,7 +37,6 @@
 #' btb_add_centroids(pts, 100, offset = c(50, 50), names_centro = c("centroX", "centroY"))
 #' pts2 <- sf::st_as_sf(pts, coords = c("x","y"), crs = 2154)
 #' btb_add_centroids(pts2, 50)
-
 
 
 btb_add_centroids <- function(pts, iCellSize, offset = c(0L,0L), 

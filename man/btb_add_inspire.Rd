@@ -21,7 +21,7 @@ btb_add_inspire(
 \item{names_centro}{(\strong{character vector}) : vector of names for longitude/latitude variables. Default c("x_centro","y_centro").}
 }
 \value{
-(\strong{df}) pts_centro table with additional \emph{idInspire} variable
+(\strong{df}) : pts_centro table with additional \emph{idInspire} variable
 }
 \description{
 Creates Inpire names for a grid defined with :

@@ -14,17 +14,20 @@ btb_ptsToGrid(
 )
 }
 \arguments{
-\item{pts}{A simple \code{data.frame} with the centroids coordinates of the squares to draw, or a \code{sf} object of centroides. To generate an irregular grid, a column with each cell size must be provided and named \code{iCellSize}.
+\item{pts}{\itemize{
+\item A simple \code{data.frame} with the centroids coordinates of the squares to draw, or a \code{sf} object of centroides. To generate an irregular grid, a column with each cell size must be provided and named \code{iCellSize}.
+\item (Un simple \code{data.frame} comportant les coordonnées des carrés à dessiner, ou un objet \code{sf} des centroides. Pour obtenir une grille irrégulière, il faut fournir une colonne indiquant la taille de chaque carreau, et nommée \code{iCellSize}.
+}}
 
-(Un simple \code{data.frame} comportant les coordonnées des carrés à dessiner, ou un objet \code{sf} des centroides. Pour obtenir une grille irrégulière, il faut fournir une colonne indiquant la taille de chaque carreau, et nommée \code{iCellSize}.}
+\item{sEPSG}{\itemize{
+\item EPSG code of projection (\code{character}). For example, the RGF93 / Lambert-93 projection has "2154" code.
+\item (code EPSG de la projection (\code{character}). Par exemple, la projection RGF93 / Lambert-93 a pour code "2154".)
+}}
 
-\item{sEPSG}{EPSG code of projection (\code{character}). For example, the RGF93 / Lambert-93 projection has "2154" code.
-
-(code EPSG de la projection (\code{character}). Par exemple, la projection RGF93 / Lambert-93 a pour code "2154".)}
-
-\item{iCellSize}{Cell size of the grid. If this argument is provided, the grid is regular.
-
-(Taille des carreaux de la grille. Si cet argument est fourni, la grille est régulière.)}
+\item{iCellSize}{\itemize{
+\item Cell size of the grid. If this argument is provided, the grid is regular.
+\item (Taille des carreaux de la grille. Si cet argument est fourni, la grille est régulière.)
+}}
 
 \item{names_centro}{(\strong{character vector})
 \itemize{
@@ -32,17 +35,19 @@ btb_ptsToGrid(
 \item vecteur des noms des variables de longitude/latitude. Par défaut :  c("x_centro","y_centro")
 }}
 
-\item{inspire}{(boolean) : if TRUE, returns a column for Inspire grid names.}
+\item{inspire}{(\strong{boolean}) : if TRUE, returns a column for Inspire grid names.}
 }
 \value{
-Returns an object of class \code{sf} and \code{data.frame}.
-
-(Retourne un objet de classe \code{sf} et \code{data.frame}.)
+\itemize{
+\item Returns an object of class \code{sf} and \code{data.frame}.
+\item (Retourne un objet de classe \code{sf} et \code{data.frame}.)
+}
 }
 \description{
-Function to compute a grid (regular or not) from centroid points.
-
-(Fonction permettant de générer une grille (régulière ou non) à partir de centroïdes)
+\itemize{
+\item Function to compute a grid (regular or not) from centroid points.
+\item (Fonction permettant de générer une grille (régulière ou non) à partir de centroïdes)
+}
 }
 \examples{
  

@@ -3,34 +3,30 @@
 #' @encoding UTF-8
 #' 
 #' @description 
-#' Function to compute a grid (regular or not) from centroid points. 
-#' 
-#' (Fonction permettant de générer une grille (régulière ou non) à partir de centroïdes)
+#' - Function to compute a grid (regular or not) from centroid points. 
+#' - (Fonction permettant de générer une grille (régulière ou non) à partir de centroïdes)
 #' 
 #' @param pts 
-#' A simple `data.frame` with the centroids coordinates of the squares to draw, or a `sf` object of centroides. To generate an irregular grid, a column with each cell size must be provided and named `iCellSize`.
-#' 
-#' (Un simple \code{data.frame} comportant les coordonnées des carrés à dessiner, ou un objet `sf` des centroides. Pour obtenir une grille irrégulière, il faut fournir une colonne indiquant la taille de chaque carreau, et nommée `iCellSize`.
+#' - A simple `data.frame` with the centroids coordinates of the squares to draw, or a `sf` object of centroides. To generate an irregular grid, a column with each cell size must be provided and named `iCellSize`.
+#' - (Un simple \code{data.frame} comportant les coordonnées des carrés à dessiner, ou un objet `sf` des centroides. Pour obtenir une grille irrégulière, il faut fournir une colonne indiquant la taille de chaque carreau, et nommée `iCellSize`.
 #' 
 #' @param sEPSG 
-#' EPSG code of projection (\code{character}). For example, the RGF93 / Lambert-93 projection has "2154" code.
-#' 
-#' (code EPSG de la projection (\code{character}). Par exemple, la projection RGF93 / Lambert-93 a pour code "2154".)
+#' - EPSG code of projection (\code{character}). For example, the RGF93 / Lambert-93 projection has "2154" code.
+#' - (code EPSG de la projection (\code{character}). Par exemple, la projection RGF93 / Lambert-93 a pour code "2154".)
 #' 
 #' @param iCellSize 
+#' - Cell size of the grid. If this argument is provided, the grid is regular.
+#' - (Taille des carreaux de la grille. Si cet argument est fourni, la grille est régulière.)
 #' 
-#' Cell size of the grid. If this argument is provided, the grid is regular.
-#' 
-#' (Taille des carreaux de la grille. Si cet argument est fourni, la grille est régulière.)
 #' @param names_centro  (**character vector**)
 #'  - vector of names for longitude/latitude variables. Default c("x_centro","y_centro").
 #'  - vecteur des noms des variables de longitude/latitude. Par défaut :  c("x_centro","y_centro")
-#' @param inspire (boolean) : if TRUE, returns a column for Inspire grid names.
+#'  
+#' @param inspire (**boolean**) : if TRUE, returns a column for Inspire grid names.
 #'
 #' @return 
-#' Returns an object of class \code{sf} and \code{data.frame}. 
-#' 
-#' (Retourne un objet de classe \code{sf} et \code{data.frame}.)
+#' - Returns an object of class \code{sf} and \code{data.frame}. 
+#' - (Retourne un objet de classe \code{sf} et \code{data.frame}.)
 #' 
 #' @examples  
 #' # example 1 - regular grid
@@ -55,11 +51,6 @@
 #' pts <- sf::st_as_sf(pts,coords=c("x","y"),crs=2154)
 #' carResult <- btb_ptsToGrid(pts = pts, sEPSG = "2154", iCellSize = 200)
 #' @export
-
-
-
-
-
 
 btb_ptsToGrid <- function(pts, sEPSG=NA, iCellSize = NULL, names_centro = c("x_centro","y_centro"), inspire = FALSE)
 {

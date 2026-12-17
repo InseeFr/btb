@@ -14,10 +14,9 @@ btb_add_centroids(
 )
 }
 \arguments{
-\item{pts}{: points (\code{df} of \code{sf} object)}
+\item{pts}{(\strong{\code{df} of \code{sf} object}) : points}
 
-\item{iCellSize}{:
-\itemize{
+\item{iCellSize}{\itemize{
 \item Size of the square cells (\strong{meters})
 \item Taille des côtés des carreaux (\strong{mètres})
 }}
@@ -28,17 +27,14 @@ btb_add_centroids(
 \item Décalage si utilisation d'une grille non centrée sur l'origine du référentiel géographique
 }}
 
-\item{names_coords}{:
-\itemize{
-\item Names of the latitude-longitude variables (\strong{character vector})
-\item Noms des variables de latitude-longitude (\strong{vecteur character})
+\item{names_coords}{\itemize{
+\item (\strong{character vector}) : Names of the latitude-longitude variables
+\item (\strong{vecteur character})  : Noms des variables de latitude-longitude
 }}
 
 \item{names_centro}{\itemize{
-\item Names of the latitude-longitude variables for added centroids  (\strong{character vector})
-\itemize{
-\item Noms des variables de latitude-longitude pour les centroïdes ajoutés (\strong{vecteur character})
-}
+\item (\strong{character vector}) : Names of the latitude-longitude variables for added centroids
+\item (\strong{vecteur character}) : Noms des variables de latitude-longitude pour les centroïdes ajoutés
 }}
 
 \item{add}{(\strong{boolean})
@@ -50,13 +46,13 @@ btb_add_centroids(
 \value{
 \itemize{
 \item \code{pts} table with additional centroids coordinates \code{x_centro} and \code{y_centro} (\code{df} of \code{sf} object)
-\item Table \code{pts} avec les coordonnées des centroïdes \code{x_centro} and \code{y_centro} (objet \code{df} of \code{sf} )
+\item (Table \code{pts} avec les coordonnées des centroïdes \code{x_centro} and \code{y_centro} (objet \code{df} of \code{sf}))
 }
 }
 \description{
 \itemize{
 \item Link some points to their centroids in a grid segmentation
-\item Relie des points aux centroides des carreaux auxquels ces points appartiennent (dans un découpage de l'espace en grille carroyée)
+\item (Relie des points aux centroides des carreaux auxquels ces points appartiennent, dans un découpage de l'espace en grille carroyée)
 }
 }
 \details{

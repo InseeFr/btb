@@ -19,7 +19,7 @@
 #' @param iCellSize (**integer**) : cells size(s) in meters. Can be a vector for irregular grids
 #' @param names_centro (**character vector**) : vector of names for longitude/latitude variables. Default c("x_centro","y_centro").
 #'
-#' @return (**df**) pts_centro table with additional *idInspire* variable
+#' @return (**df**) : pts_centro table with additional *idInspire* variable
 #' @export
 #' @examples
 #' pts_centro <- data.frame(x_centro = c(100, 100, 300, 300, 500), 
