@@ -17,15 +17,15 @@ Imports:
     Rcpp (>= 1.0.9),
     sf,
     RcppParallel,
-    magrittr
+    magrittr,
+    mapsf
 Suggests: 
     knitr,
     rmarkdown,
-    testthat (>= 3.0.0),
+    testthat (>= 3.0.0)
 Depends:
     R (>= 3.3.0),
-    dplyr,
-    mapsf
+    dplyr
 Authors@R: c( 
     person("Arlindo", "Dos Santos", role = c("aut")),
     person("François", "Sémécurbe", role = c("aut")),
