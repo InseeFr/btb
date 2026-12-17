@@ -50,7 +50,7 @@ btb_add_inspire(
 
 ## Value
 
-(**df**) pts_centro table with additional *idInspire* variable
+(**df**) : pts_centro table with additional *idInspire* variable
 
 ## Examples
 

@@ -2,8 +2,8 @@
 
 - Link some points to their centroids in a grid segmentation
 
-- Relie des points aux centroides des carreaux auxquels ces points
-  appartiennent (dans un découpage de l'espace en grille carroyée)
+- (Relie des points aux centroides des carreaux auxquels ces points
+  appartiennent, dans un découpage de l'espace en grille carroyée)
 
 ## Usage
 
@@ -22,11 +22,9 @@ btb_add_centroids(
 
 - pts:
 
-  : points (`df` of `sf` object)
+  (**`df` of `sf` object**) : points
 
 - iCellSize:
-
-  :
 
   - Size of the square cells (**meters**)
 
@@ -44,19 +42,17 @@ btb_add_centroids(
 
 - names_coords:
 
-  :
+  - (**character vector**) : Names of the latitude-longitude variables
 
-  - Names of the latitude-longitude variables (**character vector**)
-
-  - Noms des variables de latitude-longitude (**vecteur character**)
+  - (**vecteur character**) : Noms des variables de latitude-longitude
 
 - names_centro:
 
-  - Names of the latitude-longitude variables for added centroids
-    (**character vector**)
+  - (**character vector**) : Names of the latitude-longitude variables
+    for added centroids
 
-    - Noms des variables de latitude-longitude pour les centroïdes
-      ajoutés (**vecteur character**)
+  - (**vecteur character**) : Noms des variables de latitude-longitude
+    pour les centroïdes ajoutés
 
 - add:
 
@@ -71,8 +67,8 @@ btb_add_centroids(
 - `pts` table with additional centroids coordinates `x_centro` and
   `y_centro` (`df` of `sf` object)
 
-- Table `pts` avec les coordonnées des centroïdes `x_centro` and
-  `y_centro` (objet `df` of `sf` )
+- (Table `pts` avec les coordonnées des centroïdes `x_centro` and
+  `y_centro` (objet `df` of `sf`))
 
 ## Details
 

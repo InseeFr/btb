@@ -1,9 +1,9 @@
 # Compute a grid from centroid points
 
-Function to compute a grid (regular or not) from centroid points.
+- Function to compute a grid (regular or not) from centroid points.
 
-(Fonction permettant de générer une grille (régulière ou non) à partir
-de centroïdes)
+- (Fonction permettant de générer une grille (régulière ou non) à partir
+  de centroïdes)
 
 ## Usage
 
@@ -21,30 +21,31 @@ btb_ptsToGrid(
 
 - pts:
 
-  A simple `data.frame` with the centroids coordinates of the squares to
-  draw, or a `sf` object of centroides. To generate an irregular grid, a
-  column with each cell size must be provided and named `iCellSize`.
+  - A simple `data.frame` with the centroids coordinates of the squares
+    to draw, or a `sf` object of centroides. To generate an irregular
+    grid, a column with each cell size must be provided and named
+    `iCellSize`.
 
-  (Un simple `data.frame` comportant les coordonnées des carrés à
-  dessiner, ou un objet `sf` des centroides. Pour obtenir une grille
-  irrégulière, il faut fournir une colonne indiquant la taille de chaque
-  carreau, et nommée `iCellSize`.
+  - (Un simple `data.frame` comportant les coordonnées des carrés à
+    dessiner, ou un objet `sf` des centroides. Pour obtenir une grille
+    irrégulière, il faut fournir une colonne indiquant la taille de
+    chaque carreau, et nommée `iCellSize`.
 
 - sEPSG:
 
-  EPSG code of projection (`character`). For example, the RGF93 /
-  Lambert-93 projection has "2154" code.
+  - EPSG code of projection (`character`). For example, the RGF93 /
+    Lambert-93 projection has "2154" code.
 
-  (code EPSG de la projection (`character`). Par exemple, la projection
-  RGF93 / Lambert-93 a pour code "2154".)
+  - (code EPSG de la projection (`character`). Par exemple, la
+    projection RGF93 / Lambert-93 a pour code "2154".)
 
 - iCellSize:
 
-  Cell size of the grid. If this argument is provided, the grid is
-  regular.
+  - Cell size of the grid. If this argument is provided, the grid is
+    regular.
 
-  (Taille des carreaux de la grille. Si cet argument est fourni, la
-  grille est régulière.)
+  - (Taille des carreaux de la grille. Si cet argument est fourni, la
+    grille est régulière.)
 
 - names_centro:
 
@@ -58,13 +59,13 @@ btb_ptsToGrid(
 
 - inspire:
 
-  (boolean) : if TRUE, returns a column for Inspire grid names.
+  (**boolean**) : if TRUE, returns a column for Inspire grid names.
 
 ## Value
 
-Returns an object of class `sf` and `data.frame`.
+- Returns an object of class `sf` and `data.frame`.
 
-(Retourne un objet de classe `sf` et `data.frame`.)
+- (Retourne un objet de classe `sf` et `data.frame`.)
 
 ## Examples
 
